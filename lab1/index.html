@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Cloud Solutions | AWS Scaling Demo</title>
+    <!-- Connected CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Apex<span>Cloud</span></div>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#architecture">Scaling Demo</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="badge" id="server-status">● Server Online</div>
+            <h1>Reliable Cloud Hosting That Grows With Your Business</h1>
+            <p>A lightweight static introduction platform demonstrating AWS EC2 Vertical Scaling, Auto Scaling Groups, and Amazon Lightsail.</p>
+            <button id="check-node-btn" class="btn-primary">Inspect Current Server Node</button>
+        </section>
+
+        <!-- Dynamic Server Node Info Box (Controlled by app.js) -->
+        <section id="node-panel" class="node-panel hidden">
+            <h3>Active Node Diagnostics</h3>
+            <div class="node-grid">
+                <div class="node-item">
+                    <span class="label">Host / Public IP:</span>
+                    <span class="value" id="display-host">Detecting...</span>
+                </div>
+                <div class="node-item">
+                    <span class="label">Session Node ID:</span>
+                    <span class="value" id="display-node-id">Generating...</span>
+                </div>
+                <div class="node-item">
+                    <span class="label">Load Timestamp:</span>
+                    <span class="value" id="display-time">--:--:--</span>
+                </div>
+            </div>
+            <p class="hint">Tip: Open the second Auto Scaling EC2 IP or Lightsail IP in another tab to compare host addresses.</p>
+        </section>
+
+        <!-- Business Services Section -->
+        <section id="services" class="section">
+            <h2>Our Core Infrastructure</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Vertical Scaling</h3>
+                    <p>Upgrade compute and memory seamlessly by resizing your EC2 instance type while preserving root EBS storage.</p>
+                </div>
+                <div class="card">
+                    <h3>Horizontal Scaling</h3>
+                    <p>Clone pre-configured AMIs automatically using Launch Templates and Auto Scaling Groups during traffic spikes.</p>
+                </div>
+                <div class="card">
+                    <h3>Predictable Bundles</h3>
+                    <p>Deploy fast, fixed-price virtual private servers using Amazon Lightsail for straightforward workloads.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Capacity Estimator -->
+        <section id="architecture" class="section bg-light">
+            <h2>Interactive Traffic Simulator</h2>
+            <p>Slide to simulate visitor traffic and see how our AWS architecture responds:</p>
+            <div class="simulator-box">
+                <label for="traffic-slider">Simulated Active Visitors: <strong id="visitor-count">50</strong></label>
+                <input type="range" id="traffic-slider" min="10" max="1000" value="50">
+                <div id="scaling-recommendation" class="recommendation-box">
+                    Status: <strong>Normal Load</strong> — 1x Small EC2 Instance or Lightsail Bundle is sufficient.
+                </div>
+            </div>
+        </section>
+
+        <!-- Simple Front-End Contact Form -->
+        <section id="contact" class="section">
+            <h2>Request a Consultation</h2>
+            <form id="contact-form" class="contact-form">
+                <input type="text" id="user-name" placeholder="Your Business Name" required>
+                <input type="email" id="user-email" placeholder="Work Email" required>
+                <button type="submit" class="btn-primary">Send Inquiry</button>
+            </form>
+            <p id="form-feedback" class="feedback-msg"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>AWS Infrastructure Demonstration Project &copy; 2026 Apex Cloud Solutions</p>
+    </footer>
+
+    <!-- Connected JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
